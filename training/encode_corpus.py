@@ -11,8 +11,8 @@ ids = []
 for path in files:
     text = path.read_text(encoding="utf-8")
     ids.extend(processor.encode(text, out_type=int))
-if len(ids) < 1000:
-    raise SystemExit(f"Corpus too small for a useful run ({len(ids)} tokens). Add more text.")
+if len(ids) < 256:
+    raise SystemExit(f"Corpus terlalu kecil ({len(ids)} token). Tambahkan minimal 256 token untuk eksperimen awal.")
 out = ROOT / "data"
 out.mkdir(exist_ok=True)
 np.save(out / "train.npy", np.asarray(ids, dtype=np.uint32))
