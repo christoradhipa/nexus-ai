@@ -34,19 +34,34 @@ jobs:
       - name: Check v2 Python syntax
         run: python -m compileall -q training/v2
 
+      - name: Check whether reviewed data is available
+        id: dataset
+        run: |
+          if [ -s training/v2/source/examples.jsonl ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Training is intentionally blocked: no reviewed v2 dataset has been supplied."
+          fi
+
       - name: Validate data and create isolated splits
+        if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.prepare_data
 
       - name: Train tokenizer on train split only
+        if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.train_tokenizer
 
       - name: Encode train and validation splits
+        if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.encode_data
 
       - name: Train NEXUS-Nano-v0.1
+        if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.train
 
       - name: Upload v2 checkpoints and metrics
+        if: steps.dataset.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nexus-nano-v0.1-training
