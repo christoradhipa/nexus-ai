@@ -1,37 +1,39 @@
 # NEXUS AI
 
-NEXUS AI is an independently branded general-purpose and coding assistant.
+NEXUS AI is being developed as an independently pretrained language model. It will not call Gemini, Claude, Qwen, or another hosted model for inference.
 
-## Model provider
-NEXUS AI uses the Google Gemini API through Google's OpenAI-compatible endpoint. The default model is `gemini-3.8-flash`, which is listed with free-tier input and output pricing in Google's current Gemini API pricing documentation. Free-tier access is subject to rate limits, model availability, and Google's terms; Google states that free-tier content may be used to improve its products.
+## Training approach
+- A GPT-style decoder-only Transformer initialized with random weights.
+- A new SentencePiece BPE tokenizer trained on the NEXUS corpus.
+- Next-token prediction pretraining on licensed, curated text.
+- Separate validation and evaluation data for measuring progress.
 
-## Features
-- Responsive chat interface
-- FastAPI backend
-- Google Gemini API integration
-- Conversation history within the current browser session
-- API key stored in environment configuration
+This is genuine from-scratch pretraining, not fine-tuning. The current implementation is a small research prototype. It is not yet comparable to Claude: competitive general reasoning and coding require enormous high-quality datasets, substantial GPU compute, and extensive evaluation.
 
-## Run locally
+## Training pipeline
+See [training/README.md](training/README.md). Add approved UTF-8 text files to `training/corpus/`, then run:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+python -m training.train_tokenizer
+python -m training.encode_corpus
+python -m training.train
+```
+
+The first training configuration is deliberately small and intended to validate the pipeline, not create a production assistant. A GPU is strongly recommended; serious pretraining needs dedicated GPU infrastructure.
+
+## Run the NEXUS model server
+
+After training creates `training/checkpoints/nexus-latest.pt`:
+
+```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Open `http://localhost:8000`.
+Open `http://localhost:8000`. The API returns a clear not-trained response until a checkpoint and tokenizer exist.
 
-## Configuration
-Create a Gemini API key in Google AI Studio and set `GEMINI_API_KEY` in your local `.env` file. Never commit API keys or `.env`. You can change `GEMINI_MODEL` to another model enabled for your API key.
-
-## Privacy and limits
-The Gemini API free tier has limited quotas and rate limits. Google's pricing page says free-tier content may be used to improve its products; do not send secrets or sensitive personal data through the free tier.
-
-## Training roadmap
-NEXUS AI's application and tools are developed independently. Google provides hosted model inference; this project does not own or train Gemini's model weights.
+## Data and safety
+Use only data you own, have permission to use, or that is properly licensed. Do not include private chats, credentials, personal records, or copyrighted material without permission. Keep validation/test data separate.
 
 ## Current status
-Gemini API integration is committed. A valid Google AI Studio API key and deployment are still required to use live chat.
+The from-scratch Transformer, tokenizer training, corpus encoding, and training loop are committed. No model has been trained yet; training data and GPU compute are still needed.
