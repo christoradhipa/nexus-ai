@@ -34,3 +34,10 @@ Use only data you own, have permission to use, or that is properly licensed. Do 
 
 ## Current status
 The tokenizer, Transformer, training pipeline, and GitHub Actions training workflow are committed. The starter training workflow has completed successfully before, but its checkpoint artifact is not automatically served by GitHub Pages. Browser-side inference is a separate implementation task.
+
+
+## Training v2 (NEXUS-Nano-v0.1)
+
+A separate v2 pipeline is being built under `training/v2/`. It requires reviewed JSONL examples with category, source, and verification metadata; performs duplicate checks and deterministic train/validation/test separation; trains BPE only on the train split; and saves step-numbered checkpoints with validation-loss early stopping.
+
+The existing v1 corpus is not automatically imported because it lacks the required per-example provenance and verification metadata. The v2 workflow runs syntax checks now, but deliberately skips model training until a reviewed dataset is supplied. No v2 model or evaluation pass is claimed yet. See [training/v2/README.md](training/v2/README.md).
