@@ -6,6 +6,10 @@ on:
     paths:
       - "docs/**"
       - "training/**"
+      - "app/**"
+      - "README.md"
+      - "requirements.txt"
+      - "Dockerfile"
       - ".github/workflows/**"
   workflow_dispatch:
 
