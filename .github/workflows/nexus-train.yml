@@ -1,10 +1,11 @@
-name: NEXUS AI - Starter Training
+name: NEXUS AI - Legacy v1 Training
 
 on:
   push:
     branches: [main]
     paths:
-      - "training/**"
+      - "training/*.py"
+      - "training/corpus/**"
       - ".github/workflows/nexus-train.yml"
   workflow_dispatch:
 
