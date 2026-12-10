@@ -18,7 +18,7 @@ NEAR_DUPLICATE_THRESHOLD = .92
 
 def normalize(value):
     value = unicodedata.normalize("NFKC", value).casefold()
-    return re.sub(r"[^\\w]+", " ", value, flags=re.UNICODE).strip()
+    return re.sub(r"[^\w]+", " ", value, flags=re.UNICODE).strip()
 
 
 def read_rows():
@@ -72,14 +72,13 @@ def main():
         raise SystemExit("Missing categories: " + ", ".join(sorted(missing)))
     if total < 2000:
         raise SystemExit(f"Only {total} reviewed rows. Add a substantially larger dataset before tokenizer training.")
-    # Enforce requested category mix with a 3 percentage-point tolerance.
     for category, target in TARGET.items():
         actual = counts[category] / total
         if abs(actual - target) > .03:
             raise SystemExit(f"Category {category}: {actual:.1%}; target {target:.0%} (tolerance ±3pp)")
     buckets = defaultdict(list)
     for row in rows:
-        digest = hashlib.sha256((row["input"] + "\\0" + row["output"]).encode()).hexdigest()
+        digest = hashlib.sha256((row["input"] + "\0" + row["output"]).encode()).hexdigest()
         buckets[row["kategori"]].append((digest, row))
     splits = {"train": [], "validation": [], "test": []}
     for category, items in buckets.items():
@@ -95,7 +94,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, split_rows in splits.items():
         path = OUT / f"{name}.jsonl"
-        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in split_rows), encoding="utf-8")
+        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in split_rows), encoding="utf-8")
         print(f"{name}: {len(split_rows)} rows -> {path}")
     print("Category counts:", dict(counts))
     print("Duplicate check: passed")
