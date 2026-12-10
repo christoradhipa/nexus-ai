@@ -1,9 +1,8 @@
 from pathlib import Path
-import math
 import numpy as np
 import sentencepiece as spm
 import torch
-from model import NexusGPT
+from .model import NexusGPT
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "train.npy"
