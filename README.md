@@ -3,15 +3,12 @@
 NEXUS AI is an independently branded general-purpose and coding assistant.
 
 ## Model provider
-NEXUS AI connects to the Kilo AI Gateway using its OpenAI-compatible API. The app retrieves the live model catalog and displays models whose input and output prices are both zero. This avoids hardcoding a free model ID that may become unavailable or paid later.
-
-Free model availability and rate limits can change. Kilo Gateway API requests require a Kilo API key; check your Kilo account's current free access and balance before use.
+NEXUS AI uses the Google Gemini API through Google's OpenAI-compatible endpoint. The default model is `gemini-3.8-flash`, which is listed with free-tier input and output pricing in Google's current Gemini API pricing documentation. Free-tier access is subject to rate limits, model availability, and Google's terms; Google states that free-tier content may be used to improve its products.
 
 ## Features
 - Responsive chat interface
 - FastAPI backend
-- Kilo AI Gateway integration
-- Live catalog of zero-priced models
+- Google Gemini API integration
 - Conversation history within the current browser session
 - API key stored in environment configuration
 
@@ -28,12 +25,13 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 Open `http://localhost:8000`.
 
 ## Configuration
-Create a Kilo Gateway API key from your Kilo account and set `KILO_API_KEY` in your local `.env` file. Never commit API keys or `.env`.
+Create a Gemini API key in Google AI Studio and set `GEMINI_API_KEY` in your local `.env` file. Never commit API keys or `.env`. You can change `GEMINI_MODEL` to another model enabled for your API key.
 
-The app fetches the current catalog from Kilo and filters for models with zero input and output token pricing. Select one in the model picker.
+## Privacy and limits
+The Gemini API free tier has limited quotas and rate limits. Google's pricing page says free-tier content may be used to improve its products; do not send secrets or sensitive personal data through the free tier.
 
 ## Training roadmap
-NEXUS AI's application and tools are developed independently. Kilo provides hosted model inference; this does not mean NEXUS owns or trains the underlying model weights.
+NEXUS AI's application and tools are developed independently. Google provides hosted model inference; this project does not own or train Gemini's model weights.
 
 ## Current status
-Kilo Gateway integration is committed. A Kilo API key and deployment are still required to use live chat.
+Gemini API integration is committed. A valid Google AI Studio API key and deployment are still required to use live chat.
