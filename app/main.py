@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from training.model import NexusGPT
+from app.assistant import reply as starter_reply
 
 PROJECT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT / ".env")
@@ -45,6 +46,8 @@ def load_model():
 
 @app.post("/api/chat")
 def chat(req: ChatRequest):
+    if not CHECKPOINT.exists() or not TOKENIZER.exists():
+        return {"answer": starter_reply(req.message), "model": "NEXUS Starter (rule-based)", "trained": False, "device": DEVICE}
     model, tokenizer = load_model()
     prompt = tokenizer.encode(req.message, out_type=int)
     if not prompt:
