@@ -22,6 +22,6 @@ form.addEventListener("submit",event=>{
   document.querySelector(".welcome")?.remove();
   bubble(message,"user");
   input.value="";
-  bubble("NEXUS AI belum memiliki server untuk menjalankan model. Saat ini website berjalan mandiri di GitHub Pages tanpa layanan tambahan atau kartu pembayaran.","assistant");
+  bubble("Model Velnex belum memiliki server untuk menjalankan inferensi. Preview ini berjalan mandiri di GitHub Pages dan belum terhubung ke model.", "assistant");
   input.focus();
 });
