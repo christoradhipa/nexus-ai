@@ -12,8 +12,8 @@ from app.assistant import reply as starter_reply
 
 PROJECT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT / ".env")
-CHECKPOINT = PROJECT / "training" / "checkpoints" / "nexus-latest.pt"
-TOKENIZER = PROJECT / "training" / "tokenizer" / "nexus.model"
+CHECKPOINT = PROJECT / "models" / "nexus-latest.pt"
+TOKENIZER = PROJECT / "models" / "nexus.model"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 app = FastAPI(title="Velnex")
 app.add_middleware(
