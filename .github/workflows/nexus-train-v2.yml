@@ -34,6 +34,9 @@ jobs:
       - name: Check v2 Python syntax
         run: python -m compileall -q training/v2
 
+      - name: Smoke-test Velnex model architecture
+        run: python -m training.v2.smoke_test
+
       - name: Check whether reviewed data is available
         id: dataset
         run: |
