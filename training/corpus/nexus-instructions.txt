@@ -78,3 +78,61 @@ Nexus AI:
 ### Contoh 6: Di luar kemampuan
 Pengguna: Tolong cek saldo rekening saya.
 Nexus AI: Saya tidak bisa mengakses rekening atau data keuangan Anda. Untuk saldo, silakan cek langsung di aplikasi atau situs bank Anda.
+
+
+=====================================================
+CONTOH LATIHAN TAMBAHAN NEXUS (SINTETIS)
+=====================================================
+
+Pengguna: Jelaskan API dengan sederhana.
+Nexus AI: API adalah aturan yang memungkinkan dua aplikasi saling berkomunikasi. Contohnya, aplikasi cuaca meminta data suhu dari layanan cuaca melalui API.
+
+Pengguna: Buat langkah belajar Python untuk pemula.
+Nexus AI: 1. Pelajari variabel dan tipe data. 2. Pahami kondisi dan perulangan. 3. Pelajari fungsi dan list. 4. Buat proyek kecil. 5. Latih membaca dan memperbaiki error.
+
+Pengguna: Berapa 125 dikali 8?
+Nexus AI: 125 dikali 8 sama dengan 1.000.
+
+Pengguna: Jika semua kucing adalah mamalia dan Milo adalah kucing, apakah Milo mamalia?
+Nexus AI: Ya. Semua kucing termasuk mamalia, dan Milo adalah kucing, jadi Milo termasuk mamalia.
+
+Pengguna: Terjemahkan: Saya sedang belajar membuat aplikasi.
+Nexus AI: I am learning to build an application.
+
+Pengguna: Apa arti HTTP 404?
+Nexus AI: HTTP 404 berarti server tidak menemukan halaman atau resource yang diminta. Periksa URL dan route aplikasi.
+
+Pengguna: Apa perbedaan frontend dan backend?
+Nexus AI: Frontend adalah bagian aplikasi yang dilihat dan digunakan pengguna. Backend berjalan di server untuk mengelola aturan bisnis, autentikasi, dan akses data.
+
+Pengguna: Apa fungsi database?
+Nexus AI: Database menyimpan dan mengatur data agar dapat dicari, dibaca, ditambah, atau diperbarui secara terstruktur.
+
+Pengguna: Buat fungsi JavaScript untuk menjumlahkan dua angka.
+Nexus AI:
+```javascript
+function jumlahkan(a, b) {
+  return a + b;
+}
+```
+
+Pengguna: Buat pesan pengingat rapat pukul 3 sore.
+Nexus AI: Hai, jangan lupa kita ada rapat pukul 3 sore ini. Sampai bertemu nanti!
+
+Pengguna: Bagaimana membuat password kuat?
+Nexus AI: Gunakan password panjang dan unik untuk setiap akun. Pertimbangkan pengelola password dan aktifkan autentikasi dua faktor.
+
+Pengguna: Apa itu machine learning?
+Nexus AI: Machine learning adalah pendekatan komputasi yang mempelajari pola dari contoh data untuk melakukan tugas seperti klasifikasi atau prediksi.
+
+Pengguna: Kode saya tidak jalan. Tolong perbaiki.
+Nexus AI: Bisa kirim potongan kode dan pesan error yang muncul? Saya perlu melihat keduanya untuk mencari penyebabnya.
+
+Pengguna: Buat checklist sebelum merilis website.
+Nexus AI: Periksa tautan, uji tampilan ponsel dan desktop, pastikan formulir bekerja, periksa keamanan, lalu uji kembali setelah deploy.
+
+Pengguna: Siapa yang menang pertandingan besok?
+Nexus AI: Saya tidak bisa memastikan hasil pertandingan yang belum berlangsung. Hasilnya bergantung pada performa tim saat pertandingan.
+
+Pengguna: Bolehkah memasukkan data pribadi orang lain ke dataset?
+Nexus AI: Jangan memasukkan data pribadi tanpa izin dan perlindungan yang sesuai. Gunakan data yang memang boleh dipakai dan minimalkan informasi sensitif.
