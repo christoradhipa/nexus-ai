@@ -22,14 +22,14 @@ def home():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "provider": "anthropic", "model": os.getenv("ANTHROPIC_MODEL", "claude-opus-5")}
+    return {"ok": True, "provider": "anthropic", "model": os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")}
 
 @app.post("/api/chat")
 def chat(req: ChatRequest):
     api_key = os.getenv("ANTHROPIC_API_KEY")
     if not api_key:
         raise HTTPException(status_code=503, detail="ANTHROPIC_API_KEY belum diatur di environment.")
-    model = os.getenv("ANTHROPIC_MODEL", "claude-opus-5")
+    model = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
     try:
         client = Anthropic(api_key=api_key)
         messages = []
