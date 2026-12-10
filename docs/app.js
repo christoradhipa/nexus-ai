@@ -1,4 +1,24 @@
-const form=document.querySelector("#form"),input=document.querySelector("#message"),chat=document.querySelector("#chat"),send=document.querySelector("#send");
-function bubble(text,role){const el=document.createElement("div");el.className="bubble "+role;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el}
-function localDraft(message){const t=message.toLowerCase();if(/\b(halo|hai|hello|hi|pagi|siang|sore|malam)\b/.test(t))return "Halo! Ini preview antarmuka NEXUS AI. Model bahasa belum dapat dijalankan langsung dari GitHub Pages.";if(t.includes("siapa kamu"))return "Saya NEXUS AI, proyek model bahasa yang sedang dilatih dari awal.";return "Chat model belum aktif di GitHub Pages. GitHub Pages hanya menyajikan website statis; proses training dapat berjalan di GitHub Actions, tetapi inference Python/PyTorch membutuhkan runtime komputasi. Tidak ada layanan AI pihak ketiga yang dipanggil."}
-form.addEventListener("submit",e=>{e.preventDefault();const message=input.value.trim();if(!message)return;document.querySelector(".welcome")?.remove();bubble(message,"user");input.value="";send.disabled=true;const pending=bubble("NEXUS AI…","assistant");pending.textContent=localDraft(message);send.disabled=false;input.focus()});
+const form=document.querySelector("#form");
+const input=document.querySelector("#message");
+const chat=document.querySelector("#chat");
+const send=document.querySelector("#send");
+
+function bubble(text,role){
+  const el=document.createElement("div");
+  el.className="bubble "+role;
+  el.textContent=text;
+  chat.appendChild(el);
+  chat.scrollTop=chat.scrollHeight;
+  return el;
+}
+
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const message=input.value.trim();
+  if(!message)return;
+  document.querySelector(".welcome")?.remove();
+  bubble(message,"user");
+  input.value="";
+  bubble("Model NEXUS belum terhubung ke mesin inference. Saya tidak akan memberikan jawaban palsu seolah-olah berasal dari model yang sudah dilatih.","assistant");
+  input.focus();
+});
