@@ -1,4 +1,4 @@
-name: NEXUS AI - Training v2
+name: Velnex - Training v2
 
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
         if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.encode_data
 
-      - name: Train NEXUS-Nano-v0.1
+      - name: Train Velnex-Nano-v0.1
         if: steps.dataset.outputs.ready == 'true'
         run: python -m training.v2.train
 
@@ -64,7 +64,7 @@ jobs:
         if: steps.dataset.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: nexus-nano-v0.1-training
+          name: velnex-nano-v0.1-training
           path: |
             training/v2/checkpoints/
             training/v2/tokenizer/nexus-v2.model
