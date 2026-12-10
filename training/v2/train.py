@@ -1,4 +1,4 @@
-"""Train NEXUS-Nano-v0.1 from random weights with validation early stopping."""
+"""Train Velnex-Nano-v0.1 from random weights with validation early stopping."""
 from pathlib import Path
 import numpy as np
 import torch
@@ -74,13 +74,13 @@ for step in range(1, max_steps + 1):
             "model": model.state_dict(), "step": step, "vocab_size": vocab_size,
             "block_size": block_size, "dim": dim, "layers": layers, "heads": heads,
             "train_loss": train_loss, "validation_loss": val_loss, "history": history,
-            "version": "NEXUS-Nano-v0.1",
+            "version": "Velnex-Nano-v0.1",
         }
-        torch.save(checkpoint, checkpoint_dir / f"nexus-nano-v0.1-langkah-{step:04d}.pt")
+        torch.save(checkpoint, checkpoint_dir / f"velnex-nano-v0.1-langkah-{step:04d}.pt")
         if val_loss < best_val:
             best_val = val_loss
             rising_intervals = 0
-            torch.save(checkpoint, checkpoint_dir / "nexus-nano-v0.1-best.pt")
+            torch.save(checkpoint, checkpoint_dir / "velnex-nano-v0.1-best.pt")
         else:
             rising_intervals += 1
         if rising_intervals >= 3:
