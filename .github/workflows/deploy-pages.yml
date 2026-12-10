@@ -1,4 +1,4 @@
-name: Deploy NEXUS AI Preview
+name: Deploy Velnex Preview
 
 on:
   push:
