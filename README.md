@@ -2,17 +2,18 @@
 
 NEXUS AI is an independently branded general-purpose and coding assistant.
 
-## Current model
-NEXUS AI uses Anthropic Claude Sonnet 5.5 through the official Anthropic Messages API. Model ID: `claude-sonnet-5-5`.
+## Model provider
+NEXUS AI connects to the Kilo AI Gateway using its OpenAI-compatible API. The app retrieves the live model catalog and displays models whose input and output prices are both zero. This avoids hardcoding a free model ID that may become unavailable or paid later.
 
-NEXUS owns its application, interface, system prompts, tools, and product identity. Model inference is provided by Anthropic; Claude's proprietary weights are not downloaded or fine-tuned by this project.
+Free model availability and rate limits can change. Kilo Gateway API requests require a Kilo API key; check your Kilo account's current free access and balance before use.
 
 ## Features
 - Responsive chat interface
 - FastAPI backend
-- Anthropic Messages API integration
+- Kilo AI Gateway integration
+- Live catalog of zero-priced models
 - Conversation history within the current browser session
-- Environment-based API key configuration
+- API key stored in environment configuration
 
 ## Run locally
 
@@ -27,12 +28,12 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 Open `http://localhost:8000`.
 
 ## Configuration
-Set `ANTHROPIC_API_KEY` in your local `.env` file. The default model is `claude-sonnet-5-5`; change `ANTHROPIC_MODEL` only when selecting another model available to your API account.
+Create a Kilo Gateway API key from your Kilo account and set `KILO_API_KEY` in your local `.env` file. Never commit API keys or `.env`.
 
-Never commit API keys or the `.env` file. API usage is billed separately by Anthropic; a Claude chat subscription does not automatically include API credits.
+The app fetches the current catalog from Kilo and filters for models with zero input and output token pricing. Select one in the model picker.
 
 ## Training roadmap
-This starter does not train Claude. Future NEXUS-specific capabilities can be developed through system prompts, tools, retrieval, evaluations, and (where appropriate) fine-tuning a separately licensed open-weight model.
+NEXUS AI's application and tools are developed independently. Kilo provides hosted model inference; this does not mean NEXUS owns or trains the underlying model weights.
 
 ## Current status
-The app scaffold and Anthropic API integration are committed. A valid Anthropic API key and deployment are still required to use live chat.
+Kilo Gateway integration is committed. A Kilo API key and deployment are still required to use live chat.
