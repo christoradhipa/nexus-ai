@@ -1,4 +1,4 @@
-name: NEXUS AI - Legacy v1 Training
+name: Velnex - Legacy v1 Training
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install numpy sentencepiece
 
-      - name: Build tokenizer from NEXUS corpus
+      - name: Build tokenizer from Velnex corpus
         run: python -m training.train_tokenizer
 
       - name: Encode training corpus
@@ -49,13 +49,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add models/
-          git commit -m "Add trained NEXUS AI model" || echo "No model changes"
+          git commit -m "Add trained Velnex model" || echo "No model changes"
           git push
 
       - name: Save trained model artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nexus-starter-checkpoint
+          name: velnex-starter-checkpoint
           path: |
             training/checkpoints/nexus-latest.pt
             training/tokenizer/nexus.model
