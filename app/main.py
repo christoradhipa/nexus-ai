@@ -1,50 +1,63 @@
-import os
 from pathlib import Path
+import torch
+import sentencepiece as spm
 from dotenv import load_dotenv
-from openai import OpenAI
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from training.model import NexusGPT
 
-ROOT = Path(__file__).resolve().parent
-load_dotenv()
-GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+PROJECT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT / ".env")
+CHECKPOINT = PROJECT / "training" / "checkpoints" / "nexus-latest.pt"
+TOKENIZER = PROJECT / "training" / "tokenizer" / "nexus.model"
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 app = FastAPI(title="NEXUS AI")
-app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
+_model = None
+_tokenizer = None
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=20000)
-    history: list[dict] = Field(default_factory=list)
-    model: str | None = None
+    message: str = Field(min_length=1, max_length=4000)
+    max_new_tokens: int = Field(default=160, ge=1, le=512)
 
 @app.get("/")
 def home():
-    return FileResponse(ROOT / "static" / "index.html")
+    return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "provider": "google-gemini", "model": DEFAULT_MODEL}
+    return {"ok": True, "provider": "nexus-self-trained", "trained_checkpoint_available": CHECKPOINT.exists(), "device": DEVICE}
+
+def load_model():
+    global _model, _tokenizer
+    if _model is not None:
+        return _model, _tokenizer
+    if not CHECKPOINT.exists() or not TOKENIZER.exists():
+        raise HTTPException(status_code=503, detail="Model NEXUS belum selesai dilatih. Jalankan pipeline training terlebih dahulu.")
+    checkpoint = torch.load(CHECKPOINT, map_location=DEVICE, weights_only=True)
+    _model = NexusGPT(checkpoint["vocab_size"], checkpoint["block_size"], checkpoint["dim"], checkpoint["layers"], checkpoint["heads"]).to(DEVICE)
+    _model.load_state_dict(checkpoint["model"])
+    _model.eval()
+    _tokenizer = spm.SentencePieceProcessor(model_file=str(TOKENIZER))
+    return _model, _tokenizer
 
 @app.post("/api/chat")
 def chat(req: ChatRequest):
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=503, detail="GEMINI_API_KEY belum diatur di environment.")
-    model = req.model or DEFAULT_MODEL
-    try:
-        client = OpenAI(api_key=api_key, base_url=GEMINI_BASE_URL)
-        messages = [{"role": "system", "content": "You are NEXUS AI, a helpful general and coding assistant. Reply in the user's language. Be accurate and never claim to have performed actions you did not perform."}]
-        for item in req.history[-20:]:
-            role, content = item.get("role"), item.get("content")
-            if role in ("user", "assistant") and isinstance(content, str) and content.strip():
-                messages.append({"role": role, "content": content[:20000]})
-        messages.append({"role": "user", "content": req.message})
-        response = client.chat.completions.create(
-            model=model, messages=messages, max_tokens=int(os.getenv("MAX_TOKENS", "2048"))
-        )
-        answer = response.choices[0].message.content or ""
-        return {"answer": answer, "model": model}
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Gemini API error: {str(exc)}")
+    model, tokenizer = load_model()
+    prompt = tokenizer.encode(req.message, out_type=int)
+    if not prompt:
+        raise HTTPException(status_code=400, detail="Pesan tidak dapat ditokenisasi.")
+    idx = torch.tensor([prompt[-model.block_size:]], dtype=torch.long, device=DEVICE)
+    with torch.no_grad():
+        for _ in range(req.max_new_tokens):
+            context = idx[:, -model.block_size:]
+            logits, _ = model(context)
+            next_token = torch.multinomial(torch.softmax(logits[:, -1, :], dim=-1), num_samples=1)
+            idx = torch.cat((idx, next_token), dim=1)
+            if next_token.item() == tokenizer.eos_id():
+                break
+    generated = idx[0, len(prompt[-model.block_size:]):].tolist()
+    answer = tokenizer.decode(generated).strip()
+    return {"answer": answer, "model": "NEXUS-GPT-from-scratch", "device": DEVICE}
