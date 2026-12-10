@@ -10,10 +10,10 @@ NEXUS AI is a starter project for building an independently branded general-purp
 - Evaluation prompts for general reasoning and software engineering
 - Initial roadmap
 
-## Important model decision
-The initial research candidate is `Qwen/Qwen3.5-9B-Base` (Apache-2.0 on its Hugging Face model card). It is a candidate foundation, not a trained NEXUS model yet. We must verify the exact model card, supported training stack, compute requirements, and license before running a training job.
+## Model provider
+NEXUS AI currently uses Anthropic's Claude API. The official API model identifier for Claude Opus 5 is `claude-opus-5`; `claude-opus-5-5` is not listed as a valid model ID in Anthropic's current model documentation. The model ID is configurable through `ANTHROPIC_MODEL`.
 
-The first milestone is to get the app shell working. The model endpoint is intentionally configurable; no provider or paid GPU is assumed.
+Claude is a hosted, proprietary model: NEXUS AI will have its own application, interface, system prompts, tools, and product identity, while inference is performed by Anthropic. We are not downloading or training Claude's model weights.
 
 ## Run locally / in a cloud development environment
 
