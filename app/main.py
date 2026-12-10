@@ -3,6 +3,7 @@ import torch
 import sentencepiece as spm
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -15,6 +16,13 @@ CHECKPOINT = PROJECT / "training" / "checkpoints" / "nexus-latest.pt"
 TOKENIZER = PROJECT / "training" / "tokenizer" / "nexus.model"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 app = FastAPI(title="NEXUS AI")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://christoradhipa.github.io"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
 _model = None
 _tokenizer = None
