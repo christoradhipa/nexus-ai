@@ -1,4 +1,4 @@
-# NEXUS AI Training v2 — NEXUS-Nano-v0.1
+# Velnex Training v2 — Velnex Nano v0.1
 
 This is the v2 pipeline specification. It does not claim that a model trained with v2 exists or has passed evaluation.
 
@@ -25,7 +25,7 @@ python -m training.v2.train
 
 SentencePiece BPE is trained only on the train split. Vocabulary target is 8,000–16,000. The run fails rather than silently reducing the target if the corpus cannot support it.
 
-The decoder-only Transformer starts from random weights and learns next-token prediction over serialized input/output examples. Checkpoints are named `nexus-nano-v0.1-step-XXXX.pt`. Training stops after three consecutive evaluation intervals with rising validation loss.
+The decoder-only Transformer starts from random weights and learns next-token prediction over serialized input/output examples. Checkpoints use the Velnex Nano v0.1 version label. Training stops after three consecutive evaluation intervals with rising validation loss.
 
 ## Evaluation
 
@@ -33,4 +33,4 @@ The locked evaluation JSONL files live under `training/v2/evaluation/`. They are
 
 ## Current limitation
 
-The existing v1 text corpus has no per-example source/verification metadata and is not automatically imported into v2. The v2 pipeline intentionally refuses to train until a sufficiently large, reviewed dataset is supplied.
+The existing starter corpus has no per-example source/verification metadata and is not automatically imported into v2. The v2 pipeline intentionally refuses to train until a sufficiently large, reviewed dataset is supplied.
